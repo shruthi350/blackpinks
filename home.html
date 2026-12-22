@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#120711">
+
+<meta name="description"
+content="Welcome to BLINK World, a BLACKPINK fan website featuring members, music and more.">
+
+<title>BLACKPINK | BLINK World</title>
+
+<style>
+
+/* =========================
+   GLOBAL DESIGN
+========================= */
+
+:root {
+    --black: #100710;
+    --dark-pink: #2c1026;
+    --pink: #ff91c3;
+    --hot-pink: #ff4fa3;
+    --light-pink: #ffd3e8;
+    --white: #fff0f7;
+    --muted: #d8bfce;
+    --border: rgba(255, 170, 210, 0.25);
+    --card: rgba(35, 13, 31, 0.85);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(
+            ellipse at 10% 10%,
+            #55203d,
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 90% 80%,
+            #40152f,
+            transparent 40%
+        ),
+        var(--black);
+
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: var(--hot-pink);
+    color: white;
+}
+
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    position: sticky;
+    top: 18px;
+    z-index: 100;
+
+    width: min(950px, 92%);
+    margin: 20px auto 0;
+    padding: 13px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    border-radius: 50px;
+
+    background: rgba(18, 7, 14, 0.88);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links a {
+    text-decoration: none;
+
+    color: #e5cad9;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    padding: 10px 16px;
+
+    border-radius: 30px;
+
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+    background: rgba(255, 145, 195, 0.15);
+}
+
+.blink-btn {
+    text-decoration: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffc1df,
+            #e65a9f
+        );
+
+    color: #230b19;
+
+    padding: 11px 20px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.blink-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 25px rgba(255, 80, 160, 0.6);
+}
+
+.nav-toggle {
+    display: none;
+
+    background: transparent;
+
+    color: var(--pink);
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    width: 42px;
+    height: 42px;
+
+    font-size: 22px;
+}
+
+.mobile-join {
+    display: none;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    text-align: center;
+
+    padding: 100px 20px 85px;
+
+    position: relative;
+}
+
+.hero-heart {
+    font-size: 45px;
+    color: var(--pink);
+
+    display: inline-block;
+
+    animation: floating 3s ease-in-out infinite;
+}
+
+.hero-tag {
+    color: #ffb2d7;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+    letter-spacing: 5px;
+
+    margin-top: 15px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(3.4rem, 10vw, 8rem);
+
+    letter-spacing: -4px;
+
+    line-height: 1.2;
+
+    margin: 20px 0;
+
+    background:
+        linear-gradient(
+            120deg,
+            #ffffff,
+            #ff91c3,
+            #ed4b98
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    animation: fadeUp 1s ease;
+}
+
+.hero p {
+    max-width: 650px;
+
+    margin: 0 auto 30px;
+
+    color: var(--muted);
+
+    font-size: 17px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+
+    text-decoration: none;
+
+    padding: 14px 26px;
+
+    border-radius: 50px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background:
+        linear-gradient(
+            135deg,
+            #ffc8e2,
+            #ef68ac
+        );
+
+    color: #280b1d;
+
+    box-shadow:
+        0 8px 25px rgba(255, 79, 163, 0.25);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+
+    color: white;
+
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.btn-primary:hover {
+    box-shadow:
+        0 0 30px rgba(255, 79, 163, 0.55);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 145, 195, 0.12);
+}
+
+/* =========================
+   MAIN SECTIONS
+========================= */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+
+    padding-bottom: 60px;
+}
+
+.card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 28px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.3);
+
+    backdrop-filter: blur(12px);
+
+    transition: 0.35s;
+}
+
+.card:hover {
+    border-color: rgba(255, 145, 195, 0.65);
+
+    box-shadow:
+        0 15px 45px rgba(255, 79, 163, 0.09);
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+
+    color: var(--pink);
+
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+.section-description {
+    color: var(--muted);
+
+    text-align: center;
+
+    max-width: 800px;
+
+    margin: auto;
+
+    font-size: 16px;
+}
+
+/* =========================
+   ABOUT BLACKPINK
+========================= */
+
+.about-section {
+    text-align: center;
+
+    padding: 55px 45px;
+}
+
+.about-section p {
+    max-width: 850px;
+
+    margin: auto;
+
+    font-size: 17px;
+
+    line-height: 2;
+
+    color: var(--muted);
+}
+
+.about-section em {
+    color: #ffc0df;
+}
+
+/* No photo box or placeholder */
+
+/* =========================
+   SONGS
+========================= */
+
+.song-search {
+    width: 100%;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid var(--border);
+
+    outline: none;
+
+    border-radius: 15px;
+
+    color: white;
+
+    padding: 14px 17px;
+
+    margin-bottom: 20px;
+
+    transition: 0.3s;
+}
+
+.song-search:focus {
+    border-color: var(--hot-pink);
+
+    box-shadow:
+        0 0 15px rgba(255, 79, 163, 0.15);
+}
+
+.song-search::placeholder {
+    color: #c7aebd;
+}
+
+.song-list {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    list-style: none;
+}
+
+.song-list a {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 65px;
+
+    padding: 12px;
+
+    background: rgba(255, 145, 195, 0.075);
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    transition: 0.3s;
+}
+
+.song-list a:hover {
+    background: rgba(255, 79, 163, 0.25);
+
+    transform: translateY(-4px);
+
+    border-color: var(--pink);
+
+    box-shadow:
+        0 6px 20px rgba(255, 79, 163, 0.15);
+}
+
+#searchStatus {
+    margin-top: 15px;
+
+    color: var(--pink);
+
+    text-align: center;
+
+    font-size: 14px;
+}
+
+/* =========================
+   MEMBERS
+========================= */
+
+.members {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 16px;
+}
+
+.member {
+    text-align: center;
+
+    padding: 28px 15px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 145, 195, 0.10),
+            rgba(255, 255, 255, 0.025)
+        );
+
+    border: 1px solid var(--border);
+
+    transition: 0.35s;
+}
+
+.member:hover {
+    background: rgba(255, 145, 195, 0.18);
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 10px 25px rgba(255, 79, 163, 0.12);
+}
+
+.member-icon {
+    font-size: 30px;
+
+    color: #ffb9d9;
+
+    display: block;
+
+    margin-bottom: 8px;
+}
+
+.member h3 {
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+
+    color: var(--pink);
+
+    margin-bottom: 5px;
+}
+
+.member p {
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+/* =========================
+   VIDEO
+========================= */
+
+.video-box {
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    border: 1px solid var(--border);
+
+    background: #090509;
+    .video-box video { transform: rotate(90deg); }
+}
+
+.video-box video {
+    display: block;
+
+    width: 100%;
+
+    max-height: 400px;
+
+    object-fit: contain;
+}
+
+.video-note {
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-top: 15px;
+}
+
+/* =========================
+   BLINK FORM
+========================= */
+
+.form-intro {
+    text-align: center;
+
+    color: var(--muted);
+
+    margin-bottom: 25px;
+}
+
+.fan-form {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    max-width: 800px;
+
+    margin: auto;
+}
+
+.field {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.field label {
+    color: #ffe1ef;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.field input,
+.field select {
+    width: 100%;
+
+    padding: 14px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    color: white;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--pink);
+
+    box-shadow:
+        0 0 15px rgba(255, 79, 163, 0.12);
+}
+
+.field input::placeholder {
+    color: #bda5b5;
+}
+
+.field select option {
+    background: #301426;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 10px;
+}
+
+.submit-btn {
+    border: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffc6e0,
+            #ed69a9
+        );
+
+    color: #260a1b;
+
+    padding: 14px 30px;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 25px rgba(255, 79, 163, 0.45);
+}
+
+.reset-btn {
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    color: white;
+
+    padding: 13px 25px;
+
+    border-radius: 30px;
+
+    transition: 0.3s;
+}
+
+.reset-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#formStatus {
+    text-align: center;
+
+    color: #ffc2df;
+
+    font-weight: bold;
+
+    min-height: 25px;
+}
+
+.form-note {
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    padding: 35px 15px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+.footer strong {
+    color: var(--pink);
+}
+
+.footer-heart {
+    color: var(--hot-pink);
+
+    animation: pulse 2s infinite;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes pulse {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media(max-width: 800px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        border-radius: 25px;
+    }
+
+    .nav-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav-links {
+        display: none;
+
+        width: 100%;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        border-top: 1px solid var(--border);
+
+        padding-top: 12px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        text-align: center;
+    }
+
+    .blink-btn {
+        display: none;
+    }
+
+    .mobile-join {
+        display: block;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 75px 10px 60px;
+    }
+
+    .about-section {
+        padding: 35px 25px;
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    .hero h1 {
+        font-size: 3.3rem;
+        letter-spacing: -2px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .card {
+        padding: 23px;
+    }
+
+    .song-list {
+        grid-template-columns: 1fr;
+    }
+
+    .fan-form {
+        grid-template-columns: 1fr;
+    }
+
+    .members {
+        gap: 10px;
+    }
+
+    .member {
+        padding: 20px 8px;
+    }
+
+    .member h3 {
+        font-size: 21px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="navbar" aria-label="Primary Navigation">
+
+    <a href="home.html" class="logo">
+        BLACK<span>PINK</span>
+    </a>
+
+    <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="home.html"
+           class="active"
+           aria-current="page">
+            HOME
+        </a>
+
+        <a href="about.html">
+            ABOUT
+        </a>
+
+        <a href="songs.html">
+            SONGS
+        </a>
+       <a href="ticketbooking.html" aria-current="page">TICKET-BOOKING</a>
+
+        <a href="submit.html" class="mobile-join">
+            JOIN BLINK ♡
+        </a>
+
+    </div>
+
+    <a href="submit.html" class="blink-btn">
+        JOIN BLINK ♡
+    </a>
+
+</nav>
+<a
+  href="https://wa.me/919876543210?text=Hi%2C%20I%20came%20from%20BLINK PAGE"
+  class="whatsapp-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Open WhatsApp"
+  title="Chat on WhatsApp"
+>
+  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+</a>
+
+<!-- =========================
+     HERO
+========================= -->
+
+<main class="container">
+
+<header class="hero">
+
+    <span class="hero-heart" aria-hidden="true">
+        ♡
+    </span>
+
+    <div class="hero-tag">
+        WELCOME TO YOUR PINK UNIVERSE
+    </div>
+
+    <h1>BLACKPINK</h1>
+
+    <p>
+        Four stars. One iconic group.
+        A little corner of the internet
+        made with love for BLINKs everywhere.
+        💗
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="#songs" class="btn btn-primary">
+            Explore Songs ↗
+        </a>
+
+        <a href="#about" class="btn btn-secondary">
+            Meet BLACKPINK ♡
+        </a>
+
+    </div>
+
+</header>
+
+
+<div class="grid">
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="card wide about-section" id="about">
+
+    <h2 class="section-title">
+        ✧ About BLACKPINK ✧
+    </h2>
+
+    <p>
+        BLACKPINK is a South Korean girl group
+        formed by YG Entertainment, featuring
+        Jisoo, Jennie, Rosé and Lisa.
+
+        They debuted in August 2016 with
+        <em>Square One</em> and have captured
+        hearts around the world.
+
+        With their powerful performances,
+        unique music and unforgettable style,
+        BLACKPINK continues to inspire
+        millions of fans known as BLINKs.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     SONGS
+========================= -->
+
+<section class="card" id="songs">
+
+    <h2 class="section-title">
+        ♫ Favorite Songs
+    </h2>
+
+    <input
+        type="search"
+        id="songSearch"
+        class="song-search"
+        placeholder="Search your favorite BLACKPINK song..."
+        aria-label="Search BLACKPINK songs"
+        autocomplete="off"
+    >
+
+    <ul class="song-list" id="songList">
+
+        <li>
+            <a href="https://youtu.be/gQlMMD8auMs"
+               target="_blank"
+               rel="noopener noreferrer">
+                💗 Pink Venom ↗
+            </a>
+        </li>
+
+        <li>
+            <a href="https://youtu.be/dyRsYk0LyA8"
+               target="_blank"
+               rel="noopener noreferrer">
+                ♡ Lovesick Girls ↗
+            </a>
+        </li>
+
+        <li>
+            <a href="https://youtu.be/snzBr8mzRow"
+               target="_blank"
+               rel="noopener noreferrer">
+                ✨ Love To Hate Me ↗
+            </a>
+        </li>
+
+        <li>
+            <a href="https://youtu.be/2S24-y0Ij3Y"
+               target="_blank"
+               rel="noopener noreferrer">
+                🖤 Kill This Love ↗
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.youtube.com/results?search_query=BLACKPINK+JUMP"
+               target="_blank"
+               rel="noopener noreferrer">
+                💖 JUMP ↗
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.youtube.com/results?search_query=BLACKPINK+Shut+Down"
+               target="_blank"
+               rel="noopener noreferrer">
+                ✦ Shut Down ↗
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.youtube.com/results?search_query=BLACKPINK+Ice+Cream"
+               target="_blank"
+               rel="noopener noreferrer">
+                🍦 Ice Cream ↗
+            </a>
+        </li>
+
+    </ul>
+
+    <p id="searchStatus"
+       role="status"
+       aria-live="polite"></p>
+
+</section>
+
+
+<!-- =========================
+     MEMBERS
+========================= -->
+
+<section class="card" id="members">
+
+    <h2 class="section-title">
+        ♡ Meet the Members
+    </h2>
+
+    <div class="members">
+
+        <article class="member">
+
+            <span class="member-icon">✦</span>
+
+            <h3>Jisoo</h3>
+
+            <p>South Korea</p>
+
+        </article>
+
+        <article class="member">
+
+            <span class="member-icon">♡</span>
+
+            <h3>Jennie</h3>
+
+            <p>South Korea</p>
+
+        </article>
+
+        <article class="member">
+
+            <span class="member-icon">✧</span>
+
+            <h3>Rosé</h3>
+
+            <p>New Zealand</p>
+
+        </article>
+
+        <article class="member">
+
+            <span class="member-icon">✦</span>
+
+            <h3>Lisa</h3>
+
+            <p>Thailand</p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     VIDEO
+========================= -->
+
+<section class="card wide" id="video">
+
+    <h2 class="section-title">
+        ▶ BLINK Video
+    </h2>
+
+    <div class="video-box">
+
+        <video
+            controls
+            playsinline
+            preload="metadata"
+            aria-label="BLACKPINK fan video">
+
+            <source
+                src="https://v1.pinimg.com/videos/iht/720p/3f/c9/25/3fc92590476de2f2455db1f87e39e172.mp4"
+                type="video/mp4">
+
+            Your browser does not support video.
+
+        </video>
+
+    </div>
+
+    <p class="video-note">
+        Press play and enjoy your BLACKPINK moment. 💗
+        Video availability depends on the external source.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     BLINK FORM
+========================= -->
+
+<section class="card wide" id="join">
+
+    <h2 class="section-title">
+        💌 Join the BLINK Corner
+    </h2>
+
+    <p class="form-intro">
+        Every BLINK has a story!
+        Tell us your bias and favorite song. ♡
+    </p>
+
+    <form class="fan-form" id="fanForm">
+
+        <div class="field">
+
+            <label for="fullName">
+                Your Name *
+            </label>
+
+            <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your name"
+                maxlength="80"
+                required
+             >
+
+        </div>
+
+        <div class="field">
+
+            <label for="email">
+                Email Address *
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                maxlength="120"
+                required
+            >
+
+        </div>
+
+        <div class="field">
+
+            <label for="member">
+                Favorite Member *
+            </label>
+
+            <select id="member" name="member" required>
+
+                <option value="">
+                    Choose your bias
+                </option>
+
+                <option value="Jisoo">
+                    Jisoo
+                </option>
+
+                <option value="Jennie">
+                    Jennie
+                </option>
+
+                <option value="Rosé">
+                    Rosé
+                </option>
+
+                <option value="Lisa">
+                    Lisa
+                </option>
+
+                <option value="All four">
+                    All four! 💗
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="field">
+
+            <label for="favoriteSong">
+                Favorite Song *
+            </label>
+
+            <input
+                type="text"
+                id="favoriteSong"
+                name="favoriteSong"
+                placeholder="Your favorite BLACKPINK song"
+                maxlength="100"
+                required
+            >
+
+        </div>
+
+        <div class="form-actions full">
+
+            <button type="submit" class="submit-btn">
+                Send Love ♡
+            </button>
+
+            <button type="reset" class="reset-btn">
+                Clear Form
+            </button>
+
+        </div>
+
+        <p id="formStatus"
+           class="full"
+           role="status"
+           aria-live="polite">
+        </p>
+
+        <p class="form-note full">
+            Demo form only. Your information
+            will not be sent or saved.
+        </p>
+
+    </form>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    Made with
+    <span class="footer-heart">♥</span>
+
+    by <strong>Shruthi N.</strong>
+
+    for all BLACKPINK fans.
+
+    <br>
+
+    <span>
+        ♡ Forever a BLINK ♡
+    </span>
+
+    <br>
+
+    <small>
+        Unofficial BLACKPINK Fan Website
+    </small>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    /* =========================
+       MOBILE NAVIGATION
+    ========================= */
+
+    const navToggle =
+        document.getElementById("navToggle");
+
+    const navLinks =
+        document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", function() {
+
+        const isOpen =
+            navLinks.classList.toggle("open");
+
+        navToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        navToggle.textContent =
+            isOpen ? "✕" : "☰";
+
+    });
+
+    navLinks.querySelectorAll("a").forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            navLinks.classList.remove("open");
+
+            navToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            navToggle.textContent = "☰";
+
+        });
+
+    });
+
+
+    /* =========================
+       SONG SEARCH
+    ========================= */
+
+    const search =
+        document.getElementById("songSearch");
+
+    const songs =
+        document.querySelectorAll("#songList li");
+
+    const searchStatus =
+        document.getElementById("searchStatus");
+
+    search.addEventListener("input", function() {
+
+        const query =
+            search.value.trim().toLowerCase();
+
+        let count = 0;
+
+        songs.forEach(function(song) {
+
+            const songName =
+                song.textContent.toLowerCase();
+
+            const matches =
+                songName.includes(query);
+
+            song.hidden = !matches;
+
+            if (matches) {
+                count++;
+            }
+
+        });
+
+        if (query === "") {
+
+            searchStatus.textContent = "";
+
+        } else if (count === 0) {
+
+            searchStatus.textContent =
+                "No songs found ♡ Try another name!";
+
+        } else {
+
+            searchStatus.textContent =
+                count +
+                (count === 1 ? " song found 💗" : " songs found 💗");
+
+        }
+
+    });
+
+
+    /* =========================
+       BLINK FORM
+    ========================= */
+
+    const fanForm =
+        document.getElementById("fanForm");
+
+    const formStatus =
+        document.getElementById("formStatus");
+
+    fanForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!fanForm.reportValidity()) {
+            return;
+        }
+
+        const name =
+            document.getElementById("fullName")
+            .value.trim();
+
+        const bias =
+            document.getElementById("member")
+            .value;
+
+        const song =
+            document.getElementById("favoriteSong")
+            .value.trim();
+
+        if (!name || !bias || !song) {
+
+            formStatus.textContent =
+                "Please complete all required fields.";
+
+            return;
+
+        }
+
+        formStatus.textContent =
+            "Welcome to BLINK World, " +
+            name +
+            "! 💗 Your bias is " +
+            bias +
+            " and your favorite song is " +
+            song +
+            ". This is a demo, so no details were sent.";
+
+        fanForm.reset();
+
+    });
+
+    fanForm.addEventListener("reset", function() {
+
+        // Clear messages when the user manually resets.
+
+    });
+
+    const resetButton =
+        fanForm.querySelector('button[type="reset"]');
+
+    resetButton.addEventListener("click", function() {
+
+        formStatus.textContent = "";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
